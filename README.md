@@ -59,12 +59,19 @@ Dieses Repository enthält die Web-App und im Ordner [`pipeline/`](pipeline/) di
 - `netz_aenderungen.csv` – die 1 265 Statuswechsel gegenüber Version 17 (Abschnitt × Klasse, alle von ungeklärt nach validiert)
 - `basis.json` – Ersatz-Grundkarte aus der amtlichen Vermessung (Gebäude, Wald, Gewässer)
 - `parkfelder.json` – Parkfeld-Flächen für die Ebene «Parkfelder» (dieselben, die von der Fahrbahnbreite abgezogen werden)
+- `vendor/maplibre-gl-4.7.1/` – Kartenbibliothek MapLibre GL JS 4.7.1, unverändert aus dem npm-Paket, mit Lizenz (BSD-3-Clause)
 - `pipeline/` – Python-Skripte, die das Netz messen, bewerten und für die Web-App exportieren (Übersicht in `pipeline/README.md`)
 - `pruefungen/` – Prüf- und Analyseskripte (node, Python) zu Router, Netz und Web-App (Übersicht in `pruefungen/README.md`)
 
 ## Versionsgeschichte
 
 Was sich von Version zu Version geändert hat, neuste zuerst.
+
+### Sicherheit (17.12.2026)
+
+- **MapLibre aus dem eigenen Repo:** `index.html` und `einfach.html` laden MapLibre GL JS 4.7.1 nicht mehr von cdnjs, sondern aus `vendor/`. Damit kann niemand die Bibliothek über das CDN austauschen, und beim Laden geht keine Anfrage mehr an Cloudflare. Die Dateien sind unverändert aus dem npm-Paket `maplibre-gl@4.7.1`.
+- **Content Security Policy** (Meta-Tag in beiden Seiten): Skripte nur von der eigenen Adresse, Schriften nur von Google Fonts, Karten von swisstopo, Abfragen nur an swisstopo, Stadt Bern und den Statistik-Server, Worker aus `blob:` (MapLibre und Router), eingebettete Seiten nur von der eigenen Adresse. Das Skript steht im HTML, deshalb erlaubt die Regel `'unsafe-inline'`.
+- **Geprüft** mit Chromium: Start, Adresssuche, Notruf, Ansichten Zentrale/Fahrzeug/Beides und «GreenRoute einfach» laufen ohne CSP-Verstoss und ohne Fehler. Eine Gegenprobe ohne `blob:` meldet die Verstösse, die Prüfung greift also.
 
 ### Neu in Version 21 (24.11.2026): «GreenRoute einfach» für alle ohne Vorwissen
 

@@ -1,5 +1,8 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Content Security Policy: Skripte, Schriften, Karten und Abfragen nur von den Quellen, die GreenRoute braucht.
+     MapLibre liegt im Repo (vendor/), nicht mehr auf einem CDN. Der Karten-Worker entsteht aus einem blob:. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://wmts.geo.admin.ch; connect-src 'self' https://wmts.geo.admin.ch https://api3.geo.admin.ch https://map.bern.ch https://jonas-portfolio-analytics.jonas-bader-analytics.workers.dev; worker-src 'self' blob:; child-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>GreenRoute</title>
 <meta name="description" content="GreenRoute: fahrzeugabhängiges Einsatzrouting für Bern und zehn Nachbargemeinden. Forschungsprototyp (BFH BCS HS26, Gruppe 5), keine Einsatznavigation.">
 <meta name="application-name" content="GreenRoute">
@@ -603,7 +606,7 @@ ol.steps li.jetzt{font-weight:600}
   </aside>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
+<script src="vendor/maplibre-gl-4.7.1/maplibre-gl.js"></script>
 <script>
 (function(){
 'use strict';
